@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vanilla JS Todo</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+
+  <body>
+    <main class="app-card">
+      <header class="app-header">
+        <p class="eyebrow">Vanilla JavaScript</p>
+        <h1>Todo List</h1>
+        <p class="subtitle">날짜별로 할 일을 기록하고 완료 상태를 관리해보세요.</p>
+      </header>
+
+      <section class="calendar-panel" aria-label="날짜 선택 영역">
+        <div class="week-navigation">
+          <button id="prevWeekButton" class="icon-button" type="button" aria-label="이전 주">
+            ◀
+          </button>
+
+          <div class="week-range">
+            <span>선택한 주</span>
+            <strong id="weekRangeText"></strong>
+          </div>
+
+          <button id="nextWeekButton" class="icon-button" type="button" aria-label="다음 주">
+            ▶
+          </button>
+        </div>
+
+        <div id="weekView" class="week-view" aria-label="주간 날짜 목록"></div>
+
+        <div class="day-navigation">
+          <button id="prevDayButton" class="secondary-button" type="button">
+            이전 날짜
+          </button>
+
+          <div class="selected-date-box">
+            <span>선택한 날짜</span>
+            <strong id="selectedDateText"></strong>
+          </div>
+
+          <button id="nextDayButton" class="secondary-button" type="button">
+            다음 날짜
+          </button>
+        </div>
+
+        <button id="todayButton" class="today-button" type="button">
+          오늘로 이동
+        </button>
+      </section>
+
+      <form id="todoForm" class="input-section" novalidate>
+        <label class="sr-only" for="todoInput">새로운 할 일</label>
+
+        <input
+          id="todoInput"
+          type="text"
+          maxlength="80"
+          autocomplete="off"
+          placeholder="할 일을 입력하세요"
+        />
+
+        <button class="primary-button" type="submit">추가</button>
+      </form>
+
+      <p id="errorMessage" class="error-message" aria-live="polite"></p>
+
+      <nav class="filter-tabs" aria-label="Todo 상태 필터">
+        <button class="filter-button active" type="button" data-filter="all">
+          전체
+        </button>
+
+        <button class="filter-button" type="button" data-filter="active">
+          진행 중
+        </button>
+
+        <button class="filter-button" type="button" data-filter="completed">
+          완료
+        </button>
+      </nav>
+
+      <div class="list-header">
+        <h2>할 일 목록</h2>
+        <p id="todoSummary"></p>
+      </div>
+
+      <ul id="todoList" class="todo-list"></ul>
+
+      <p id="emptyMessage" class="empty-message">
+        표시할 할 일이 없습니다.
+      </p>
+    </main>
+  </body>
+</html>
